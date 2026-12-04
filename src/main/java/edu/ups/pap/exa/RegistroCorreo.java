@@ -19,7 +19,7 @@ public final class RegistroCorreo implements Registro {
      * @see edu.ups.pap.exa.Registro#registrar(edu.ups.pap.exa.Solicitud)
      */
 
-    private static final Pattern FORMATO = Pattern.compile("[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?@(?i:est\\.ups\\.edu.\\ec)");
+    private static final Pattern FORMATO = Pattern.compile("[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?@(?i:(est\\.)?ups\\.edu.\\ec)");
 
     @Override
     public boolean registrar(Solicitud solicitud) {
