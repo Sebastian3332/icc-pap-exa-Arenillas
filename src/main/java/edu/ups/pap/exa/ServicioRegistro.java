@@ -28,7 +28,6 @@ public final class ServicioRegistro implements Registro {
         if (aceptado) {
             for (OyenteRegistro oyente : oyentes) {
                 oyente.alAceptar(solicitud);
-                ;
             }
         }
         return false;

@@ -7,7 +7,7 @@ public final class ConfiguracionRegistro {
     }
 
     public static ConfiguracionRegistro obtenerInstancia() {
-        return null;
+        return obtenerInstancia();
     }
 
     public Set<String> dominiosPermitidos() {

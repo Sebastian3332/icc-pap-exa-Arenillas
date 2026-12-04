@@ -1,5 +1,7 @@
 package edu.ups.pap.exa;
 
+import java.util.regex.Pattern;
+
 public final class RegistroCorreo implements Registro {
 
     private final Registro siguiente;
@@ -16,24 +18,15 @@ public final class RegistroCorreo implements Registro {
      * 
      * @see edu.ups.pap.exa.Registro#registrar(edu.ups.pap.exa.Solicitud)
      */
+
+    private static final Pattern FORMATO = Pattern.compile("[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?@(est\\.ups\\.edu.\\ec)");
+
     @Override
     public boolean registrar(Solicitud solicitud) {
-        if (solicitud == null) {
+        if (solicitud == null || solicitud.correo() == null) {
             return false;
         }
-        return siguiente.registrar(solicitud);
+        return FORMATO.matcher(solicitud.correo()).matches() && siguiente.registrar(solicitud);
     }
 
-    private boolean esCorreoValido(String correo) {
-        if (correo == null || correo.isEmpty()) {
-            return false;
-        }
-        int arrobaIndex = correo.indexOf('@');
-        if (arrobaIndex <= 0 || arrobaIndex != correo.lastIndexOf('@')) {
-            return false;
-        }
-        String parteLocal = correo.substring(arrobaIndex);
-
-        return true;
-    }
 }
