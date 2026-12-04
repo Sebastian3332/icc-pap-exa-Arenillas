@@ -1,10 +1,11 @@
 package edu.ups.pap.exa;
 
 public final class RegistroCorreo implements Registro {
-    // private final Registro siguiente;
+
+    private final Registro siguiente;
 
     public RegistroCorreo(Registro siguiente) {
-        // TODO
+        this.siguiente = siguiente;
     }
 
     /**
@@ -17,7 +18,22 @@ public final class RegistroCorreo implements Registro {
      */
     @Override
     public boolean registrar(Solicitud solicitud) {
-        // TODO
-        return false;
+        if (solicitud == null) {
+            return false;
+        }
+        return siguiente.registrar(solicitud);
+    }
+
+    private boolean esCorreoValido(String correo) {
+        if (correo == null || correo.isEmpty()) {
+            return false;
+        }
+        int arrobaIndex = correo.indexOf('@');
+        if (arrobaIndex <= 0 || arrobaIndex != correo.lastIndexOf('@')) {
+            return false;
+        }
+        String parteLocal = correo.substring(arrobaIndex);
+
+        return true;
     }
 }
