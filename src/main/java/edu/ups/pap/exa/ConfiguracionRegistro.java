@@ -3,11 +3,12 @@ package edu.ups.pap.exa;
 import java.util.Set;
 
 public final class ConfiguracionRegistro {
+    private static final ConfiguracionRegistro INSTANCIA = new ConfiguracionRegistro();
     private ConfiguracionRegistro() {
     }
 
     public static ConfiguracionRegistro obtenerInstancia() {
-        return obtenerInstancia();
+        return INSTANCIA;
     }
 
     public Set<String> dominiosPermitidos() {

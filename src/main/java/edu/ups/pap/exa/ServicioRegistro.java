@@ -30,6 +30,6 @@ public final class ServicioRegistro implements Registro {
                 oyente.alAceptar(solicitud);
             }
         }
-        return false;
+        return aceptado;
     }
 }
